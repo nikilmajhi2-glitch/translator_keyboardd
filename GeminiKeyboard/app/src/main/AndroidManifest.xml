@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.lokesh.geminitranslatekeyboard">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application
+        android:label="Gemini Translator Keyboard"
+        android:theme="@android:style/Theme.Material.Light">
+
+        <service
+            android:name=".MyKeyboardService"
+            android:permission="android.permission.BIND_INPUT_METHOD"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.view.InputMethod"/>
+            </intent-filter>
+
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method"/>
+        </service>
+
+    </application>
+</manifest>
